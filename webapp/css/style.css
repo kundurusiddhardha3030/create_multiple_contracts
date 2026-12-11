@@ -1,0 +1,258 @@
+/*
+ * Create Contracts: colour theme of the Commodity Workbench.
+ * Every rule is scoped to .ccPage (the page) or .ccCard (the table card), so no other app is affected.
+ *
+ *   navy        #1b3a6b   titles, column labels
+ *   blue        #0a6ed1   accent line above the table header
+ *   header blue #e8eff8   table header background
+ *   page grey   #eef1f6   page background
+ */
+
+/* ---------- Page ---------- */
+
+.ccPage > section {
+    background-color: #eef1f6;
+}
+
+/* Title bar: white, title in bold navy capitals, like "COMMODITY WORKBENCH". */
+.ccPage > header .sapMBar {
+    background-color: #ffffff;
+    box-shadow: 0 1px 0 #dde3ec, 0 0.125rem 0.5rem rgba(27, 58, 107, 0.06);
+    height: 3.5rem;
+}
+
+.ccPage > header .sapMBar .sapMBarPH,
+.ccPage > header .sapMBar .sapMBarLeft,
+.ccPage > header .sapMBar .sapMBarMiddle {
+    height: 3.5rem;
+    line-height: 3.5rem;
+}
+
+/* Right part (company logo): same height as the bar, logo centred vertically at the right end. */
+.ccPage > header .sapMBar .sapMBarRight {
+    top: 0;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    padding-right: 1rem;
+}
+
+.ccPage > header .sapMBar .sapMBarRight .sapMImg {
+    display: block;
+    margin: 0;
+}
+
+.ccPage > header .sapMTitle {
+    color: #1b3a6b;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding-left: 0.5rem;
+}
+
+/* Footer: white bar with a soft shadow. */
+.ccPage > footer .sapMBar {
+    background-color: #ffffff;
+    box-shadow: 0 -1px 0 #dde3ec, 0 -0.125rem 0.5rem rgba(27, 58, 107, 0.06);
+}
+
+/* ---------- Card around the table ---------- */
+
+.ccCard {
+    background-color: #ffffff;
+    border-radius: 1rem;
+    box-shadow: 0 0 0.125rem rgba(27, 58, 107, 0.12), 0 0.5rem 1.5rem rgba(27, 58, 107, 0.08);
+    margin: 1.5rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+}
+
+/* Table toolbar: no own background or line; title "New Contracts" in navy. */
+.ccCard .sapMTB {
+    background-color: transparent;
+    border-bottom: none;
+    padding-left: 0;
+    padding-right: 0;
+    margin-bottom: 0.75rem;
+}
+
+.ccCard .sapMTB .sapMTitle {
+    color: #1b3a6b;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* ---------- Getting-started hint ---------- */
+
+/* Soft blue panel with an orange accent (logo colour), shown until a category is chosen. */
+.ccCard .ccHint {
+    background: linear-gradient(90deg, #fff4ec 0%, #f4f8fd 60%);
+    border-left: 4px solid #f26b1d;
+    border-radius: 0.5rem;
+    padding: 0.875rem 1.25rem;
+    margin-bottom: 1rem;
+    gap: 1rem;
+}
+
+.ccCard .ccHintIcon {
+    font-size: 1.5rem;
+    color: #f26b1d;
+    background-color: #ffffff;
+    border-radius: 50%;
+    width: 2.5rem;
+    height: 2.5rem;
+    line-height: 2.5rem;
+    text-align: center;
+    box-shadow: 0 0.125rem 0.375rem rgba(242, 107, 29, 0.2);
+    flex-shrink: 0;
+}
+
+.ccCard .ccHintTitle {
+    color: #1b3a6b;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.ccCard .ccHintText {
+    color: #4a5b75;
+    margin-top: 0.125rem;
+}
+
+/* ---------- Toolbar inputs ---------- */
+
+/* Contract Category label: bold navy, like the column labels. */
+.ccCard .sapMTB .sapMLabel {
+    color: #1b3a6b;
+    font-weight: 700;
+}
+
+/* Contract Category: rounded field, gentle orange glow while still empty. */
+.ccCard .sapMTB .sapMComboBox .sapMInputBaseContentWrapper {
+    border-radius: 0.5rem;
+}
+
+.ccCard .sapMTB .sapMComboBox.sapMInputBaseInformation .sapMInputBaseContentWrapper {
+    border-color: #f26b1d;
+    box-shadow: 0 0 0 3px rgba(242, 107, 29, 0.15);
+}
+
+/* Disabled Upload button: lighter grey instead of a faded outline. */
+.ccCard .sapMTB .sapMBtnDisabled .sapMBtnInner,
+.ccCard .sapMTB .sapUiFupDisabled .sapMBtnInner {
+    border-color: #c9d2de;
+    color: #8a97ab;
+}
+
+/* Disabled Upload: let the mouse reach the wrapper, so its tooltip shows; "not allowed" cursor. */
+.ccCard .ccUploadWrap .sapUiFupDisabled,
+.ccCard .ccUploadWrap .sapUiFupDisabled * {
+    pointer-events: none;
+}
+
+.ccCard .ccUploadWrap:has(.sapUiFupDisabled) {
+    cursor: not-allowed;
+}
+
+/* ---------- Table ---------- */
+
+.ccCard .sapUiTable {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    border: 1px solid #dde3ec;
+}
+
+/* Header row: light blue with a blue line on top, labels in bold navy. */
+.ccCard .sapUiTableColHdrCnt {
+    background-color: #e8eff8;
+    border-top: 3px solid #0a6ed1;
+}
+
+.ccCard .sapUiTableColHdrCnt .sapUiTableHeaderCell,
+.ccCard .sapUiTableColHdrCnt .sapUiTableColRowHdr,
+.ccCard .sapUiTableColHdrCnt .sapUiTableColHdrTr,
+.ccCard .sapUiTableColHdrCnt td,
+.ccCard .sapUiTableColHdrCnt th {
+    background-color: #e8eff8;
+}
+
+.ccCard .sapUiTableColHdrCnt .sapMLabel {
+    color: #1b3a6b;
+    font-weight: 700;
+}
+
+/* Rows: a little more air; a light blue hover. */
+.ccCard .sapUiTableRow:hover > .sapUiTableCell,
+.ccCard .sapUiTableRow.sapUiTableRowHvr > .sapUiTableCell {
+    background-color: #f2f6fc;
+}
+
+/* Cell fields: rounded corners, like the toolbar inputs. */
+.ccCard .sapUiTableCCnt .sapMInputBaseContentWrapper {
+    border-radius: 0.5rem;
+}
+
+/* Read-only cells (Trader, Transaction Type): soft grey pill, bold dark text,
+   no border and no dashed read-only underline. */
+.ccCard .sapUiTableCCnt .sapMInputBaseReadonly .sapMInputBaseContentWrapper,
+.ccCard .sapUiTableCCnt .sapMInputBaseReadonly .sapMInputBaseContentWrapper:hover {
+    background-color: #eef1f6;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+}
+
+.ccCard .sapUiTableCCnt .sapMInputBaseReadonly .sapMInputBaseInner {
+    color: #1b3a6b;
+    font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+
+/* Upload and Download Template: navy outline buttons with rounded corners. */
+.ccCard .sapMTB .sapMBtnGhost .sapMBtnInner {
+    border-color: #1b3a6b;
+    border-radius: 0.5rem;
+    color: #1b3a6b;
+}
+
+.ccCard .sapMTB .sapMBtnGhost .sapMBtnInner .sapMBtnIcon {
+    color: #1b3a6b;
+}
+
+.ccCard .sapMTB .sapMBtnGhost:hover .sapMBtnInner {
+    background-color: #e8eff8;
+}
+
+/* Submit: solid blue, rounded, bold, soft shadow; darker with a stronger shadow on hover. */
+.ccPage > footer .sapMBtnEmphasized {
+    margin-right: 0.5rem;
+}
+
+.ccPage > footer .sapMBtnEmphasized .sapMBtnInner {
+    background-color: #0a6ed1;
+    border-color: #0a6ed1;
+    border-radius: 0.5rem;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    box-shadow: 0 0.25rem 0.75rem rgba(10, 110, 209, 0.3);
+    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ccPage > footer .sapMBtnEmphasized .sapMBtnInner .sapMBtnIcon {
+    color: #ffffff;
+    margin-right: 0.375rem;
+}
+
+.ccPage > footer .sapMBtnEmphasized:hover .sapMBtnInner {
+    background-color: #0859a9;
+    border-color: #0859a9;
+    box-shadow: 0 0.375rem 1rem rgba(10, 110, 209, 0.4);
+}
+
+.ccPage > footer .sapMBtnEmphasized:active .sapMBtnInner {
+    background-color: #1b3a6b;
+    border-color: #1b3a6b;
+    box-shadow: 0 0.125rem 0.375rem rgba(10, 110, 209, 0.3);
+}

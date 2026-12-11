@@ -1,0 +1,14 @@
+[     135ms] [INFO] 2026-12-09 17:58:18 Device API logging initialized - DEVICE @ http://localhost:8089/resources/sap-ui-core.js:1101
+[     156ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8089/resources/sap-ui-core.js:584
+[     492ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8089/Component-preload.js:1
+[     493ms] [ERROR] Refused to execute script from 'http://localhost:8089/Component-preload.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled. @ http://localhost:8089/index.html:1
+[     512ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8089/Component-preload.js:1
+[     513ms] [ERROR] Refused to execute script from 'http://localhost:8089/Component-preload.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled. @ http://localhost:8089/index.html:1
+[     513ms] [ERROR] 2026-12-09 17:58:18.512000 failed to load JavaScript resource: zcm/createcontracts/Component-preload.js -  sap.ui.ModuleSystem @ http://localhost:8089/resources/sap-ui-core.js:47
+[     515ms] [ERROR] 2026-12-09 17:58:18.513900 The fallback locale 'en' is not contained in the list of supported locales [''] of the bundle 'i18n/i18n.properties' and will be ignored. -   @ http://localhost:8089/resources/sap-ui-core.js:47
+[     530ms] [ERROR] 2026-12-09 17:58:18.528800 The fallback locale 'en' is not contained in the list of supported locales [''] of the bundle './i18n/i18n.properties' and will be ignored. -   @ http://localhost:8089/resources/sap-ui-core.js:47
+[    1233ms] [ERROR] 2026-12-09 17:58:19.231400 The fallback locale 'en' is not contained in the list of supported locales [''] of the bundle 'i18n/i18n.properties' and will be ignored. -   @ http://localhost:8089/resources/sap-ui-core.js:47
+[    3218ms] [ERROR] 2026-12-09 17:58:21.216600 Request failed with status code 500: GET ProductTypeVH?$select=ProductType%2CProductDescr&$skip=0&$orderby=ProductType%20asc - [{"code":"","message":"Communication error","persistent":true,"targets":[""],"type":"Error"}] sap.ui.model.odata.ODataMessageParser @ http://localhost:8089/resources/sap-ui-core.js:47
+[    3691ms] [ERROR] Failed to load resource: the server responded with a status of 403 (Forbidden - SSL required) @ http://localhost:8089/sap/bc/ui2/start_up:1
+[   62615ms] [INFO] 2026-12-09 17:59:20 Device API logging initialized - DEVICE @ http://localhost:8089/resources/sap-ui-core.js:1101
+[   62677ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8089/resources/sap-ui-core.js:584

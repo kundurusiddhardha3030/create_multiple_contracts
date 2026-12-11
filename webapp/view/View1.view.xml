@@ -1,0 +1,578 @@
+<mvc:View controllerName="zcm.createcontracts.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core"
+    xmlns:smartTable="sap.ui.comp.smarttable"
+    xmlns:table="sap.ui.table"
+    xmlns:rowmodes="sap.ui.table.rowmodes"
+    xmlns:unified="sap.ui.unified"
+    core:require="{ Table: 'sap/ui/table/Table' }">
+    <!-- Styles: css/style.css (classes cc*) -->
+    <Page id="page" title="{i18n>title}" titleAlignment="Start" class="ccPage">
+        <!-- Company logo at the right end of the title bar. -->
+        <headerContent>
+            <Image id="companyLogo" src="{ui>/logoUrl}" height="2.25rem"
+                alt="{i18n>logoAlt}" decorative="false"/>
+        </headerContent>
+        <content>
+            <VBox id="tableCard" class="ccCard">
+            <smartTable:SmartTable id="newContractsTable"
+                entitySet="Contract"
+                tableType="Table"
+                header="{i18n>newContracts}"
+                showRowCount="false"
+                noData="{= ${ui>/contractCategory} ? ${i18n>noDataWithCategory} : ${i18n>noDataNoCategory} }"
+                editable="true"
+                enableAutoBinding="true"
+                useVariantManagement="false"
+                useTablePersonalisation="false"
+                enableExport="false"
+                initiallyVisibleFields=""
+                ignoredFields="ContractUuid,SalesContractNo,PurchContractNo,ProcessStatus,StatusMessage,HideSales,HidePurch"
+                beforeRebindTable=".onBeforeRebindTable">
+                <smartTable:customToolbar>
+                    <OverflowToolbar id="tableToolbar">
+                        <ToolbarSpacer id="tableToolbarSpacer"/>
+                        <!-- Contract Category: same list as the Transaction Type column.
+                             Mandatory: no rows can be added or uploaded until it is chosen. -->
+                        <Label id="contractCategoryLabel" text="{i18n>contractCategory}" labelFor="contractCategoryComboBox"
+                            required="true"/>
+                        <ComboBox id="contractCategoryComboBox" width="14rem" required="true"
+                            placeholder="{i18n>contractCategoryPlaceholder}"
+                            valueState="{= ${ui>/contractCategory} ? 'None' : 'Information' }"
+                            valueStateText="{i18n>contractCategoryRequired}"
+                            selectedKey="{ui>/contractCategory}"
+                            selectionChange=".onContractCategoryChange"
+                            items="{path: 'vh>/TransactionTypeVH', templateShareable: false}">
+                            <core:ListItem id="contractCategoryListItem" key="{vh>TransactionType}" text="{vh>Description} ({vh>TransactionType})"/>
+                        </ComboBox>
+                        <!-- Upload: standard file chooser shown as a button; the chosen Excel file fills the table. -->
+                        <!-- Wrapper carries the hint while the uploader is disabled: a disabled button gets no hover events. -->
+                        <HBox id="uploadWrapper" class="ccUploadWrap" renderType="Bare"
+                            tooltip="{= ${ui>/contractCategory} ? '' : ${i18n>uploadNeedsCategory} }">
+                            <unified:FileUploader id="uploadButton" buttonOnly="true" buttonText="{i18n>upload}"
+                                icon="sap-icon://upload" style="Ghost" fileType="xlsx" sameFilenameAllowed="true"
+                                enabled="{= !!${ui>/contractCategory} }"
+                                tooltip="{= ${ui>/contractCategory} ? ${i18n>uploadTooltip} : '' }"
+                                change=".onUploadFileChange" typeMissmatch=".onUploadTypeMismatch"/>
+                        </HBox>
+                        <Button id="downloadTemplateButton" text="{i18n>downloadTemplate}" icon="sap-icon://excel-attachment" type="Ghost"
+                            press=".onDownloadTemplate"/>
+                    </OverflowToolbar>
+                </smartTable:customToolbar>
+                <table:Table id="newContractsInnerTable"
+                    selectionMode="MultiToggle"
+                    alternateRowColors="true"
+                    width="100%">
+                    <!-- Getting-started hint: shown only until a Contract Category is chosen. -->
+                    <table:extension>
+                        <HBox id="startHint" class="ccHint" alignItems="Center" visible="{= !${ui>/contractCategory} }">
+                            <core:Icon id="startHintIcon" src="sap-icon://hint" class="ccHintIcon"/>
+                            <VBox id="startHintTexts">
+                                <Title id="startHintTitle" text="{i18n>startHintTitle}" level="H3" class="ccHintTitle"/>
+                                <Text id="startHintText" text="{i18n>startHintText}" class="ccHintText"/>
+                            </VBox>
+                        </HBox>
+                    </table:extension>
+                    <table:rowMode>
+                        <rowmodes:Fixed id="fixedRowMode" rowCount="10"/>
+                    </table:rowMode>
+                    <table:columns>
+                        <!-- Trade Date -->
+                        <table:Column id="colTradeDate" minWidth="256">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "TradeDate", "leadingProperty": "TradeDate", "columnIndex": 0}'/>
+                            </table:customData>
+                            <Label id="tradeDateLabel" text="{i18n>colTradeDate}" required="true"/>
+                            <table:template>
+                                <DatePicker id="tradeDatePicker"
+                                    value="{path: 'TradeDate', type: 'sap.ui.model.odata.type.DateTime', formatOptions: {style: 'medium'}, constraints: {displayFormat: 'Date'}}"
+                                    required="true" change=".onMandatoryFieldChange"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Trader -->
+                        <table:Column id="colTrader" minWidth="256">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Trader", "leadingProperty": "Trader", "columnIndex": 1}'/>
+                            </table:customData>
+                            <Label id="traderLabel" text="{i18n>colTrader}" required="true"/>
+                            <table:template>
+                                <!-- Read-only: every row gets the logged-on user (controller: _getNewRowData). -->
+                                <Input id="traderInput" value="{Trader}" required="true" editable="false"
+                                    maxLength="12" liveChange=".onTraderLiveChange" change=".onMandatoryFieldChange"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Product Type -->
+                        <table:Column id="colProductType" minWidth="256">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "ProductType", "leadingProperty": "ProductType", "columnIndex": 2}'/>
+                            </table:customData>
+                            <Label id="_IDGenLabel1" text="{i18n>colProductType}" required="true"/>
+                            <table:template>
+                                <ComboBox id="productTypeComboBox" selectedKey="{ProductType}" required="true"
+                                    selectionChange=".onProductTypeChange"
+                                    items="{path: 'vh>/ProductTypeVH', templateShareable: true}">
+                                    <core:ListItem id="productTypeListItem" key="{vh>ProductType}" text="{vh>ProductDescr} ({vh>ProductType})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Transaction Type -->
+                        <table:Column id="colTransactionType" minWidth="256">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "TransactionType", "leadingProperty": "TransactionType", "columnIndex": 3}'/>
+                            </table:customData>
+                            <Label id="transactionTypeLabel" text="{i18n>colTransactionType}" required="true"/>
+                            <table:template>
+                                <!-- Read-only while a Contract Category is chosen: the category sets it. -->
+                                <ComboBox id="transactionTypeComboBox" selectedKey="{TransactionType}" required="true"
+                                    editable="{= !${ui>/contractCategory} }"
+                                    selectionChange=".onTransactionTypeChange"
+                                    items="{path: 'vh>/TransactionTypeVH', templateShareable: true}">
+                                    <core:ListItem id="transactionTypeListItem" key="{vh>TransactionType}" text="{vh>Description} ({vh>TransactionType})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!--
+                            Sales columns. A column is shown when at least one row has a sales
+                            transaction type (S or B); a cell is enabled only in such a row.
+                            Dropdown lists come from the "vh" model, loaded once in the controller.
+                        -->
+
+                        <!-- Contract Type -->
+                        <table:Column id="colAuart" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Auart", "leadingProperty": "Auart", "columnIndex": 4}'/>
+                            </table:customData>
+                            <Label id="auartLabel" text="{i18n>colAuart}" required="true"/>
+                            <table:template>
+                                <ComboBox id="auartComboBox" selectedKey="{Auart}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/SalesDocTypeVH', templateShareable: true}">
+                                    <core:ListItem id="auartListItem" key="{vh>SalesDocumentType}" text="{vh>SalesDocumentType_Text} ({vh>SalesDocumentType})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Sales Organization -->
+                        <table:Column id="colVkorg" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Vkorg", "leadingProperty": "Vkorg", "columnIndex": 5}'/>
+                            </table:customData>
+                            <Label id="vkorgLabel" text="{i18n>colVkorg}" required="true"/>
+                            <table:template>
+                                <ComboBox id="vkorgComboBox" selectedKey="{Vkorg}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/SalesOrgVH', templateShareable: true}">
+                                    <core:ListItem id="vkorgListItem" key="{vh>SalesOrganization}" text="{vh>SalesOrganization_Text} ({vh>SalesOrganization})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Distribution Channel -->
+                        <table:Column id="colVtweg" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Vtweg", "leadingProperty": "Vtweg", "columnIndex": 6}'/>
+                            </table:customData>
+                            <Label id="vtwegLabel" text="{i18n>colVtweg}" required="true"/>
+                            <table:template>
+                                <ComboBox id="vtwegComboBox" selectedKey="{Vtweg}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/DistChannelVH', templateShareable: true}">
+                                    <core:ListItem id="vtwegListItem" key="{vh>DistributionChannel}" text="{vh>DistributionChannel_Text} ({vh>DistributionChannel})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Division -->
+                        <table:Column id="colSpart" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Spart", "leadingProperty": "Spart", "columnIndex": 7}'/>
+                            </table:customData>
+                            <Label id="spartLabel" text="{i18n>colSpart}" required="true"/>
+                            <table:template>
+                                <ComboBox id="spartComboBox" selectedKey="{Spart}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/DivisionVH', templateShareable: true}">
+                                    <core:ListItem id="spartListItem" key="{vh>Division}" text="{vh>Division_Text} ({vh>Division})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Customer Reference -->
+                        <table:Column id="colBstkd" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Bstkd", "leadingProperty": "Bstkd", "columnIndex": 8}'/>
+                            </table:customData>
+                            <Label id="bstkdLabel" text="{i18n>colBstkd}"/>
+                            <table:template>
+                                <Input id="bstkdInput" value="{Bstkd}" maxLength="35"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Sold-To Party -->
+                        <table:Column id="colKunnr" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Kunnr", "leadingProperty": "Kunnr", "columnIndex": 9}'/>
+                            </table:customData>
+                            <Label id="kunnrLabel" text="{i18n>colKunnr}" required="true"/>
+                            <table:template>
+                                <ComboBox id="kunnrComboBox" selectedKey="{Kunnr}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/CustomerVH', templateShareable: true}">
+                                    <core:ListItem id="kunnrListItem" key="{vh>Customer}" text="{vh>CustomerName} ({vh>Customer})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Ship-To Party -->
+                        <table:Column id="colShipTo" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "ShipTo", "leadingProperty": "ShipTo", "columnIndex": 10}'/>
+                            </table:customData>
+                            <Label id="shipToLabel" text="{i18n>colShipTo}" required="true"/>
+                            <table:template>
+                                <ComboBox id="shipToComboBox" selectedKey="{ShipTo}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/CustomerVH', templateShareable: true}">
+                                    <core:ListItem id="shipToListItem" key="{vh>Customer}" text="{vh>CustomerName} ({vh>Customer})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Valid From -->
+                        <table:Column id="colGuebg" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Guebg", "leadingProperty": "Guebg", "columnIndex": 11}'/>
+                            </table:customData>
+                            <Label id="guebgLabel" text="{i18n>colGuebg}" required="true"/>
+                            <table:template>
+                                <DatePicker id="guebgPicker"
+                                    value="{path: 'Guebg', type: 'sap.ui.model.odata.type.DateTime', formatOptions: {style: 'medium'}, constraints: {displayFormat: 'Date'}}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Valid To -->
+                        <table:Column id="colGueen" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Gueen", "leadingProperty": "Gueen", "columnIndex": 12}'/>
+                            </table:customData>
+                            <Label id="gueenLabel" text="{i18n>colGueen}" required="true"/>
+                            <table:template>
+                                <DatePicker id="gueenPicker"
+                                    value="{path: 'Gueen', type: 'sap.ui.model.odata.type.DateTime', formatOptions: {style: 'medium'}, constraints: {displayFormat: 'Date'}}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Sales Material: F4 on MaterialTypeVH, same dialog as Purchase Material -->
+                        <table:Column id="colSalesMatnr" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "SalesMatnr", "leadingProperty": "SalesMatnr", "columnIndex": 13}'/>
+                            </table:customData>
+                            <Label id="salesMatnrLabel" text="{i18n>colSalesMatnr}" required="true"/>
+                            <table:template>
+                                <Input id="salesMatnrInput" value="{SalesMatnr}" maxLength="18"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onMaterialValueHelp"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Sales Qty -->
+                        <table:Column id="colZmeng" minWidth="256" visible="{ui>/showSales}" hAlign="End">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Zmeng", "leadingProperty": "Zmeng", "columnIndex": 14}'/>
+                            </table:customData>
+                            <Label id="zmengLabel" text="{i18n>colZmeng}" required="true"/>
+                            <table:template>
+                                <!-- Number only: max. 10 digits before and 3 after the decimal separator. -->
+                                <Input id="zmengInput" textAlign="End"
+                                    value="{path: 'Zmeng', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 13, scale: 3}}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    liveChange=".onDecimalLiveChange">
+                                    <customData>
+                                        <core:CustomData key="integerDigits" value="10"/>
+                                        <core:CustomData key="decimals" value="3"/>
+                                    </customData>
+                                </Input>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Sales UoM -->
+                        <table:Column id="colSalesUom" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "SalesUom", "leadingProperty": "SalesUom", "columnIndex": 15}'/>
+                            </table:customData>
+                            <Label id="salesUomLabel" text="{i18n>colSalesUom}" required="true"/>
+                            <table:template>
+                                <ComboBox id="salesUomComboBox" selectedKey="{SalesUom}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/UnitOfMeasureVH', templateShareable: true}">
+                                    <core:ListItem id="salesUomListItem" key="{vh>UnitOfMeasure}" text="{vh>UnitOfMeasure_Text} ({vh>UnitOfMeasure})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Contract Price -->
+                        <table:Column id="colContractPrice" minWidth="256" visible="{ui>/showSales}" hAlign="End">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "ContractPrice", "leadingProperty": "ContractPrice", "columnIndex": 16}'/>
+                            </table:customData>
+                            <Label id="contractPriceLabel" text="{i18n>colContractPrice}" required="true"/>
+                            <table:template>
+                                <!-- Number only: max. 8 digits before and 2 after the decimal separator.
+                                     The backend allows 3 decimals; this screen allows 2. -->
+                                <Input id="contractPriceInput" textAlign="End"
+                                    value="{path: 'ContractPrice', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 10, scale: 2}}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    liveChange=".onDecimalLiveChange">
+                                    <customData>
+                                        <core:CustomData key="integerDigits" value="8"/>
+                                        <core:CustomData key="decimals" value="2"/>
+                                    </customData>
+                                </Input>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Sales Currency -->
+                        <table:Column id="colSalesCurrency" minWidth="256" visible="{ui>/showSales}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "SalesCurrency", "leadingProperty": "SalesCurrency", "columnIndex": 17}'/>
+                            </table:customData>
+                            <Label id="salesCurrencyLabel" text="{i18n>colSalesCurrency}" required="true"/>
+                            <table:template>
+                                <ComboBox id="salesCurrencyComboBox" selectedKey="{SalesCurrency}"
+                                    enabled="{= ${TransactionType} === 'S' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/CurrencyVH', templateShareable: true}">
+                                    <core:ListItem id="salesCurrencyListItem" key="{vh>Currency}" text="{vh>Currency_Text} ({vh>Currency})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!--
+                            Purchase columns. A column is shown when at least one row has a purchase
+                            transaction type (P or B); a cell is enabled only in such a row.
+                            Dropdown lists come from the "vh" model, loaded once in the controller.
+                        -->
+
+                        <!-- Agreement Type -->
+                        <table:Column id="colBsart" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Bsart", "leadingProperty": "Bsart", "columnIndex": 18}'/>
+                            </table:customData>
+                            <Label id="bsartLabel" text="{i18n>colBsart}" required="true"/>
+                            <table:template>
+                                <ComboBox id="bsartComboBox" selectedKey="{Bsart}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/PurchDocTypeVH', templateShareable: true}">
+                                    <core:ListItem id="bsartListItem" key="{vh>PurchasingDocumentType}" text="{vh>PurchasingDocumentType_Text} ({vh>PurchasingDocumentType})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Supplier -->
+                        <table:Column id="colLifnr" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Lifnr", "leadingProperty": "Lifnr", "columnIndex": 19}'/>
+                            </table:customData>
+                            <Label id="lifnrLabel" text="{i18n>colLifnr}" required="true"/>
+                            <table:template>
+                                <ComboBox id="lifnrComboBox" selectedKey="{Lifnr}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/SupplierVH', templateShareable: true}">
+                                    <core:ListItem id="lifnrListItem" key="{vh>Supplier}" text="{vh>SupplierName} ({vh>Supplier})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Purchasing Organization -->
+                        <table:Column id="colEkorg" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Ekorg", "leadingProperty": "Ekorg", "columnIndex": 20}'/>
+                            </table:customData>
+                            <Label id="ekorgLabel" text="{i18n>colEkorg}" required="true"/>
+                            <table:template>
+                                <ComboBox id="ekorgComboBox" selectedKey="{Ekorg}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/PurchOrgVH', templateShareable: true}">
+                                    <core:ListItem id="ekorgListItem" key="{vh>PurchasingOrganization}" text="{vh>PurchasingOrganizationName} ({vh>PurchasingOrganization})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Purchasing Group -->
+                        <table:Column id="colEkgrp" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Ekgrp", "leadingProperty": "Ekgrp", "columnIndex": 21}'/>
+                            </table:customData>
+                            <Label id="ekgrpLabel" text="{i18n>colEkgrp}" required="true"/>
+                            <table:template>
+                                <ComboBox id="ekgrpComboBox" selectedKey="{Ekgrp}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/PurchGroupVH', templateShareable: true}">
+                                    <core:ListItem id="ekgrpListItem" key="{vh>PurchasingGroup}" text="{vh>PurchasingGroupName} ({vh>PurchasingGroup})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Validity Start -->
+                        <table:Column id="colKdatb" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Kdatb", "leadingProperty": "Kdatb", "columnIndex": 22}'/>
+                            </table:customData>
+                            <Label id="kdatbLabel" text="{i18n>colKdatb}" required="true"/>
+                            <table:template>
+                                <DatePicker id="kdatbPicker"
+                                    value="{path: 'Kdatb', type: 'sap.ui.model.odata.type.DateTime', formatOptions: {style: 'medium'}, constraints: {displayFormat: 'Date'}}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Validity End -->
+                        <table:Column id="colKdate" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Kdate", "leadingProperty": "Kdate", "columnIndex": 23}'/>
+                            </table:customData>
+                            <Label id="kdateLabel" text="{i18n>colKdate}" required="true"/>
+                            <table:template>
+                                <DatePicker id="kdatePicker"
+                                    value="{path: 'Kdate', type: 'sap.ui.model.odata.type.DateTime', formatOptions: {style: 'medium'}, constraints: {displayFormat: 'Date'}}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Purchase Material: F4 on MaterialTypeVH, same dialog as Sales Material -->
+                        <table:Column id="colPurchMatnr" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "PurchMatnr", "leadingProperty": "PurchMatnr", "columnIndex": 24}'/>
+                            </table:customData>
+                            <Label id="purchMatnrLabel" text="{i18n>colPurchMatnr}" required="true"/>
+                            <table:template>
+                                <Input id="purchMatnrInput" value="{PurchMatnr}" maxLength="18"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    showValueHelp="true"
+                                    valueHelpRequest=".onMaterialValueHelp"/>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Plant -->
+                        <table:Column id="colWerks" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Werks", "leadingProperty": "Werks", "columnIndex": 25}'/>
+                            </table:customData>
+                            <Label id="werksLabel" text="{i18n>colWerks}" required="true"/>
+                            <table:template>
+                                <ComboBox id="werksComboBox" selectedKey="{Werks}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    selectionChange=".onPlantChange"
+                                    items="{path: 'vh>/PlantVH', templateShareable: true}">
+                                    <core:ListItem id="werksListItem" key="{vh>Plant}" text="{vh>PlantName} ({vh>Plant})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Storage Location: the list shows only the storage locations of the row's plant -->
+                        <table:Column id="colLgort" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Lgort", "leadingProperty": "Lgort", "columnIndex": 26}'/>
+                            </table:customData>
+                            <Label id="lgortLabel" text="{i18n>colLgort}" required="true"/>
+                            <table:template>
+                                <ComboBox id="lgortComboBox" selectedKey="{Lgort}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    loadItems=".onStorageLocationLoadItems"
+                                    items="{path: 'vh>/StorageLocationVH', templateShareable: true}">
+                                    <core:ListItem id="lgortListItem" key="{vh>StorageLocation}" text="{vh>StorageLocationName} ({vh>StorageLocation})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Target Qty -->
+                        <table:Column id="colKtmng" minWidth="256" visible="{ui>/showPurch}" hAlign="End">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Ktmng", "leadingProperty": "Ktmng", "columnIndex": 27}'/>
+                            </table:customData>
+                            <Label id="ktmngLabel" text="{i18n>colKtmng}" required="true"/>
+                            <table:template>
+                                <!-- Number only: max. 10 digits before and 3 after the decimal separator. -->
+                                <Input id="ktmngInput" textAlign="End"
+                                    value="{path: 'Ktmng', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 13, scale: 3}}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    liveChange=".onDecimalLiveChange">
+                                    <customData>
+                                        <core:CustomData key="integerDigits" value="10"/>
+                                        <core:CustomData key="decimals" value="3"/>
+                                    </customData>
+                                </Input>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Purchase UoM -->
+                        <table:Column id="colPurchUom" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "PurchUom", "leadingProperty": "PurchUom", "columnIndex": 28}'/>
+                            </table:customData>
+                            <Label id="purchUomLabel" text="{i18n>colPurchUom}" required="true"/>
+                            <table:template>
+                                <ComboBox id="purchUomComboBox" selectedKey="{PurchUom}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/UnitOfMeasureVH', templateShareable: true}">
+                                    <core:ListItem id="purchUomListItem" key="{vh>UnitOfMeasure}" text="{vh>UnitOfMeasure_Text} ({vh>UnitOfMeasure})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Net Price -->
+                        <table:Column id="colNetpr" minWidth="256" visible="{ui>/showPurch}" hAlign="End">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "Netpr", "leadingProperty": "Netpr", "columnIndex": 29}'/>
+                            </table:customData>
+                            <Label id="netprLabel" text="{i18n>colNetpr}" required="true"/>
+                            <table:template>
+                                <!-- Number only: max. 12 digits before and 2 after the decimal separator.
+                                     The backend allows 3 decimals; this screen allows 2, as for Contract Price. -->
+                                <Input id="netprInput" textAlign="End"
+                                    value="{path: 'Netpr', type: 'sap.ui.model.odata.type.Decimal', constraints: {precision: 14, scale: 2}}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    liveChange=".onDecimalLiveChange">
+                                    <customData>
+                                        <core:CustomData key="integerDigits" value="12"/>
+                                        <core:CustomData key="decimals" value="2"/>
+                                    </customData>
+                                </Input>
+                            </table:template>
+                        </table:Column>
+
+                        <!-- Purchase Currency -->
+                        <table:Column id="colPurchCurrency" minWidth="256" visible="{ui>/showPurch}">
+                            <table:customData>
+                                <core:CustomData key="p13nData" value='\{"columnKey": "PurchCurrency", "leadingProperty": "PurchCurrency", "columnIndex": 30}'/>
+                            </table:customData>
+                            <Label id="purchCurrencyLabel" text="{i18n>colPurchCurrency}" required="true"/>
+                            <table:template>
+                                <ComboBox id="purchCurrencyComboBox" selectedKey="{PurchCurrency}"
+                                    enabled="{= ${TransactionType} === 'P' || ${TransactionType} === 'B' }"
+                                    items="{path: 'vh>/CurrencyVH', templateShareable: true}">
+                                    <core:ListItem id="purchCurrencyListItem" key="{vh>Currency}" text="{vh>Currency_Text} ({vh>Currency})"/>
+                                </ComboBox>
+                            </table:template>
+                        </table:Column>
+                    </table:columns>
+                </table:Table>
+            </smartTable:SmartTable>
+            </VBox>
+        </content>
+        <footer>
+            <OverflowToolbar id="footerToolbar">
+                <ToolbarSpacer id="footerSpacer"/>
+                <Button id="saveButton" text="{i18n>save}" icon="sap-icon://paper-plane" type="Emphasized" press=".onSave"/>
+            </OverflowToolbar>
+        </footer>
+    </Page>
+</mvc:View>

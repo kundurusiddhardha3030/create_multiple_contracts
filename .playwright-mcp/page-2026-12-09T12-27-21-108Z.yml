@@ -1,0 +1,62 @@
+- generic [ref=f1e1]:
+  - generic:
+    - status
+    - status
+    - generic [aria-hidden] [ref=f1e5]:  Select a Contract Category to add contracts.
+  - article [ref=f1e10]:
+    - generic [ref=f1e12]:
+      - generic [ref=f1e13]:
+        - heading "Create Contracts" [level=2] [ref=f1e17]
+        - img "Genslogiques" [ref=f1e21]
+      - generic [ref=f1e22]: Enter sales and purchase contracts, or upload them from Excel, and submit them together.
+    - generic [ref=f1e25]:
+      - region "Expanded header" [ref=f1e27]:
+        - generic [ref=f1e29]:
+          - generic [ref=f1e30]:
+            - generic [ref=f1e33]:
+              - generic [ref=f1e34]: Contract Category
+              - generic [aria-hidden] [ref=f1e35]: :*
+            - generic [ref=f1e37]:
+              - generic [ref=f1e38]:
+                - combobox "Contract Category" [active] [ref=f1e39]
+                - button [ref=f1e41] [cursor=pointer]: 
+              - generic: Value State Information Select a Contract Category to add contracts.
+          - generic [ref=f1e42]:
+            - generic [ref=f1e45]:
+              - generic [ref=f1e46]: Contracts
+              - generic [ref=f1e47]: ":"
+            - generic [ref=f1e49]:
+              - generic [ref=f1e50]: "0"
+              - generic: Emphasized
+          - note "Message Strip Information Select a Contract Category to add contracts." [ref=f1e52]:
+            - generic: Message Strip Information
+            - generic [aria-hidden] [ref=f1e54]: 
+            - generic [ref=f1e55]: Select a Contract Category to add contracts.
+      - grid [ref=f1e62]:
+        - generic [ref=f1e64]:
+          - checkbox "Select All" [ref=f1e65] [cursor=pointer]
+          - generic [ref=f1e67]:
+            - row [ref=f1e68]:
+              - columnheader "General" [ref=f1e69] [cursor=pointer]
+            - row [ref=f1e75]:
+              - columnheader "General Trade Date *" [ref=f1e76] [cursor=pointer]:
+                - generic [ref=f1e80]:
+                  - generic [ref=f1e81]: Trade Date
+                  - generic [ref=f1e82]: "*"
+              - columnheader "General Trader *" [ref=f1e83] [cursor=pointer]:
+                - generic [ref=f1e87]:
+                  - generic [ref=f1e88]: Trader
+                  - generic [ref=f1e89]: "*"
+              - columnheader "General Product Type *" [ref=f1e90] [cursor=pointer]:
+                - generic [ref=f1e94]:
+                  - generic [ref=f1e95]: Product Type
+                  - generic [ref=f1e96]: "*"
+              - columnheader "General Transaction Type *" [ref=f1e97] [cursor=pointer]:
+                - generic [ref=f1e101]:
+                  - generic [ref=f1e102]: Transaction Type
+                  - generic [ref=f1e103]: "*"
+        - gridcell "No data" [ref=f1e108]
+    - button "Submit" [ref=f1e112] [cursor=pointer]:
+      - generic [ref=f1e113]:
+        - generic [aria-hidden] [ref=f1e114]: 
+        - generic [ref=f1e115]: Submit

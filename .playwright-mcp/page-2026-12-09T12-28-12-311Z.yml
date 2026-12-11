@@ -1,0 +1,144 @@
+- generic [ref=f2e1]:
+  - generic:
+    - status
+    - status
+    - generic [aria-hidden] [ref=f2e3]:  Select a Contract Category to add contracts.
+  - article [ref=f2e10]:
+    - generic [ref=f2e12]:
+      - generic [ref=f2e13]:
+        - heading "Create Contracts" [level=2] [ref=f2e17]
+        - img "Genslogiques" [ref=f2e21]
+      - generic [ref=f2e22]: Enter sales and purchase contracts, or upload them from Excel, and submit them together.
+    - generic [ref=f2e25]:
+      - region "Expanded header" [ref=f2e27]:
+        - generic [ref=f2e29]:
+          - generic [ref=f2e30]:
+            - generic [ref=f2e33]:
+              - generic [ref=f2e34]: Contract Category
+              - generic [aria-hidden] [ref=f2e35]: :*
+            - generic [ref=f2e37]:
+              - generic [ref=f2e38]:
+                - combobox "Contract Category" [active] [ref=f2e39]
+                - button [ref=f2e41] [cursor=pointer]: 
+              - generic: Value State Information Select a Contract Category to add contracts.
+          - generic [ref=f2e42]:
+            - generic [ref=f2e45]:
+              - generic [ref=f2e46]: Contracts
+              - generic [ref=f2e47]: ":"
+            - generic [ref=f2e49]:
+              - generic [ref=f2e50]: "0"
+              - generic: Emphasized
+          - note "Message Strip Information Select a Contract Category to add contracts." [ref=f2e52]:
+            - generic: Message Strip Information
+            - generic [aria-hidden] [ref=f2e54]: 
+            - generic [ref=f2e55]: Select a Contract Category to add contracts.
+      - generic [ref=f2e58]:
+        - generic [ref=f2e60]:
+          - heading "New Contracts (0)" [level=4] [ref=f2e61]
+          - generic:
+            - generic:
+              - generic:
+                - generic:
+                  - generic:
+                    - generic:
+                      - button "Upload Excel" [disabled]:
+                        - generic:
+                          - generic [aria-hidden]: 
+                          - generic: Upload Excel
+                - generic:
+                  - button [disabled] [aria-hidden]
+          - button "Download Template" [ref=f2e63] [cursor=pointer]:
+            - generic [ref=f2e64]:
+              - generic [aria-hidden] [ref=f2e65]: 
+              - generic [ref=f2e66]: Download Template
+        - grid "New Contracts (0)" [ref=f2e70]:
+          - generic [ref=f2e72]:
+            - checkbox "Select All" [ref=f2e73] [cursor=pointer]
+            - generic [ref=f2e75]:
+              - row [ref=f2e76]:
+                - columnheader "General" [ref=f2e77] [cursor=pointer]
+              - row [ref=f2e83]:
+                - columnheader "General Trade Date *" [ref=f2e84] [cursor=pointer]:
+                  - generic [ref=f2e88]:
+                    - generic [ref=f2e89]: Trade Date
+                    - generic [ref=f2e90]: "*"
+                - columnheader "General Trader *" [ref=f2e91] [cursor=pointer]:
+                  - generic [ref=f2e95]:
+                    - generic [ref=f2e96]: Trader
+                    - generic [ref=f2e97]: "*"
+                - columnheader "General Product Type *" [ref=f2e98] [cursor=pointer]:
+                  - generic [ref=f2e102]:
+                    - generic [ref=f2e103]: Product Type
+                    - generic [ref=f2e104]: "*"
+                - columnheader "General Transaction Type *" [ref=f2e105] [cursor=pointer]:
+                  - generic [ref=f2e109]:
+                    - generic [ref=f2e110]: Transaction Type
+                    - generic [ref=f2e111]: "*"
+          - generic [ref=f2e112]:
+            - table [aria-hidden] [ref=f2e115]:
+              - rowgroup [ref=f2e116]:
+                - row [ref=f2e117]:
+                  - gridcell [ref=f2e118]: 
+                  - gridcell [ref=f2e119]
+                  - gridcell [ref=f2e120]: 
+                  - gridcell [ref=f2e121]: 
+                  - gridcell [ref=f2e122] [cursor=pointer]
+                - row [ref=f2e123]:
+                  - gridcell [ref=f2e124]: 
+                  - gridcell [ref=f2e125]
+                  - gridcell [ref=f2e126]: 
+                  - gridcell [ref=f2e127]: 
+                  - gridcell [ref=f2e128] [cursor=pointer]
+                - row [ref=f2e129]:
+                  - gridcell [ref=f2e130]: 
+                  - gridcell [ref=f2e131]
+                  - gridcell [ref=f2e132]: 
+                  - gridcell [ref=f2e133]: 
+                  - gridcell [ref=f2e134] [cursor=pointer]
+                - row [ref=f2e135]:
+                  - gridcell [ref=f2e136]: 
+                  - gridcell [ref=f2e137]
+                  - gridcell [ref=f2e138]: 
+                  - gridcell [ref=f2e139]: 
+                  - gridcell [ref=f2e140] [cursor=pointer]
+                - row [ref=f2e141]:
+                  - gridcell [ref=f2e142]: 
+                  - gridcell [ref=f2e143]
+                  - gridcell [ref=f2e144]: 
+                  - gridcell [ref=f2e145]: 
+                  - gridcell [ref=f2e146] [cursor=pointer]
+                - row [ref=f2e147]:
+                  - gridcell [ref=f2e148]: 
+                  - gridcell [ref=f2e149]
+                  - gridcell [ref=f2e150]: 
+                  - gridcell [ref=f2e151]: 
+                  - gridcell [ref=f2e152] [cursor=pointer]
+                - row [ref=f2e153]:
+                  - gridcell [ref=f2e154]: 
+                  - gridcell [ref=f2e155]
+                  - gridcell [ref=f2e156]: 
+                  - gridcell [ref=f2e157]: 
+                  - gridcell [ref=f2e158] [cursor=pointer]
+                - row [ref=f2e159]:
+                  - gridcell [ref=f2e160]: 
+                  - gridcell [ref=f2e161]
+                  - gridcell [ref=f2e162]: 
+                  - gridcell [ref=f2e163]: 
+                  - gridcell [ref=f2e164] [cursor=pointer]
+                - row [ref=f2e165]:
+                  - gridcell [ref=f2e166]: 
+                  - gridcell [ref=f2e167]
+                  - gridcell [ref=f2e168]: 
+                  - gridcell [ref=f2e169]: 
+                  - gridcell [ref=f2e170] [cursor=pointer]
+                - row [ref=f2e171]:
+                  - gridcell [ref=f2e172]: 
+                  - gridcell [ref=f2e173]
+                  - gridcell [ref=f2e174]: 
+                  - gridcell [ref=f2e175]: 
+                  - gridcell [ref=f2e176] [cursor=pointer]
+            - gridcell "No data available" [ref=f2e188]
+    - button "Submit" [ref=f2e192] [cursor=pointer]:
+      - generic [ref=f2e193]:
+        - generic [aria-hidden] [ref=f2e194]: 
+        - generic [ref=f2e195]: Submit

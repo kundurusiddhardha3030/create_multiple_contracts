@@ -1,0 +1,19 @@
+[      78ms] [INFO] 2026-12-09 17:59:20 Device API logging initialized - DEVICE @ http://localhost:8089/resources/sap-ui-core.js:1101
+[     110ms] [ERROR] Permissions policy violation: unload is not allowed in this document. @ http://localhost:8089/resources/sap-ui-core.js:584
+[     562ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8089/Component-preload.js:1
+[     562ms] [ERROR] Refused to execute script from 'http://localhost:8089/Component-preload.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled. @ http://localhost:8089/index.html:1
+[     591ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:8089/Component-preload.js:1
+[     591ms] [ERROR] Refused to execute script from 'http://localhost:8089/Component-preload.js' because its MIME type ('text/html') is not executable, and strict MIME type checking is enabled. @ http://localhost:8089/index.html:1
+[     592ms] [ERROR] 2026-12-09 17:59:21.510699 failed to load JavaScript resource: zcm/createcontracts/Component-preload.js -  sap.ui.ModuleSystem @ http://localhost:8089/resources/sap-ui-core.js:47
+[     594ms] [ERROR] 2026-12-09 17:59:21.512500 The fallback locale 'en' is not contained in the list of supported locales [''] of the bundle 'i18n/i18n.properties' and will be ignored. -   @ http://localhost:8089/resources/sap-ui-core.js:47
+[     608ms] [ERROR] 2026-12-09 17:59:21.526600 The fallback locale 'en' is not contained in the list of supported locales [''] of the bundle './i18n/i18n.properties' and will be ignored. -   @ http://localhost:8089/resources/sap-ui-core.js:47
+[    1189ms] [ERROR] 2026-12-09 17:59:22.108300 The fallback locale 'en' is not contained in the list of supported locales [''] of the bundle 'i18n/i18n.properties' and will be ignored. -   @ http://localhost:8089/resources/sap-ui-core.js:47
+[    3132ms] [ERROR] 2026-12-09 17:59:24.050800 Request failed with status code 500: GET ProductTypeVH?$select=ProductType%2CProductDescr&$skip=0&$orderby=ProductType%20asc - [{"code":"","message":"Communication error","persistent":true,"targets":[""],"type":"Error"}] sap.ui.model.odata.ODataMessageParser @ http://localhost:8089/resources/sap-ui-core.js:47
+[    3573ms] [ERROR] Failed to load resource: the server responded with a status of 403 (Forbidden - SSL required) @ http://localhost:8089/sap/bc/ui2/start_up:1
+[   21308ms] [ERROR] WebSocket connection to 'ws://localhost:35730/livereload' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:35730/livereload.js?snipver=1:2333
+[   23320ms] [ERROR] WebSocket connection to 'ws://localhost:35730/livereload' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:35730/livereload.js?snipver=1:2333
+[   27329ms] [ERROR] WebSocket connection to 'ws://localhost:35730/livereload' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:35730/livereload.js?snipver=1:2333
+[   35352ms] [ERROR] WebSocket connection to 'ws://localhost:35730/livereload' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:35730/livereload.js?snipver=1:2333
+[   51363ms] [ERROR] WebSocket connection to 'ws://localhost:35730/livereload' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:35730/livereload.js?snipver=1:2333
+[   83376ms] [ERROR] WebSocket connection to 'ws://localhost:35730/livereload' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:35730/livereload.js?snipver=1:2333
+[  143392ms] [ERROR] WebSocket connection to 'ws://localhost:35730/livereload' failed: Error in connection establishment: net::ERR_CONNECTION_REFUSED @ http://localhost:35730/livereload.js?snipver=1:2333

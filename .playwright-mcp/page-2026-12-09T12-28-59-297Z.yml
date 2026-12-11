@@ -1,0 +1,140 @@
+- generic [ref=f5e1]:
+  - generic:
+    - status
+    - status
+  - article [ref=f5e9]:
+    - generic [ref=f5e11]:
+      - generic [ref=f5e12]:
+        - heading "Create Contracts" [level=2] [ref=f5e16]
+        - img "Genslogiques" [ref=f5e20]
+      - generic [ref=f5e21]: Enter sales and purchase contracts, or upload them from Excel, and submit them together.
+    - generic [ref=f5e24]:
+      - region "Expanded header" [ref=f5e26]:
+        - generic [ref=f5e28]:
+          - generic [ref=f5e29]:
+            - generic [ref=f5e32]:
+              - generic [ref=f5e33]: Contract Category
+              - generic [aria-hidden] [ref=f5e34]: :*
+            - generic [ref=f5e37]:
+              - combobox "Contract Category" [active] [ref=f5e38]: Description_100 (Transac100)
+              - button [ref=f5e40] [cursor=pointer]: 
+          - generic [ref=f5e41]:
+            - generic [ref=f5e44]:
+              - generic [ref=f5e45]: Contracts
+              - generic [ref=f5e46]: ":"
+            - generic [ref=f5e48]:
+              - generic [ref=f5e49]: "0"
+              - generic: Emphasized
+      - generic [ref=f5e57]:
+        - generic [ref=f5e59]:
+          - heading "New Contracts (0)" [level=4] [ref=f5e60]
+          - generic [ref=f5e197]:
+            - button "Upload Excel" [ref=f5e201] [cursor=pointer]:
+              - generic [ref=f5e202]:
+                - generic [aria-hidden] [ref=f5e203]: 
+                - generic [ref=f5e204]: Upload Excel
+            - button [aria-hidden] [ref=f5e206] [cursor=pointer]
+          - button "Download Template" [ref=f5e62] [cursor=pointer]:
+            - generic [ref=f5e63]:
+              - generic [aria-hidden] [ref=f5e64]: 
+              - generic [ref=f5e65]: Download Template
+        - grid "New Contracts (0)" [ref=f5e69]:
+          - generic [ref=f5e71]:
+            - checkbox "Select All" [ref=f5e72] [cursor=pointer]
+            - generic [ref=f5e74]:
+              - row [ref=f5e75]:
+                - columnheader "General" [ref=f5e76] [cursor=pointer]
+              - row [ref=f5e82]:
+                - columnheader "General Trade Date *" [ref=f5e83] [cursor=pointer]:
+                  - generic [ref=f5e87]:
+                    - generic [ref=f5e88]: Trade Date
+                    - generic [ref=f5e89]: "*"
+                - columnheader "General Trader *" [ref=f5e90] [cursor=pointer]:
+                  - generic [ref=f5e94]:
+                    - generic [ref=f5e95]: Trader
+                    - generic [ref=f5e96]: "*"
+                - columnheader "General Product Type *" [ref=f5e97] [cursor=pointer]:
+                  - generic [ref=f5e101]:
+                    - generic [ref=f5e102]: Product Type
+                    - generic [ref=f5e103]: "*"
+                - columnheader "General Transaction Type *" [ref=f5e104] [cursor=pointer]:
+                  - generic [ref=f5e108]:
+                    - generic [ref=f5e109]: Transaction Type
+                    - generic [ref=f5e110]: "*"
+          - generic [ref=f5e113]:
+            - row [ref=f5e207]:
+              - gridcell "General Trade Date *" [ref=f5e208]:
+                - generic [ref=f5e211]:
+                  - textbox "General" [ref=f5e212]:
+                    - /placeholder: e.g. Dec 31, 2026
+                    - text: Dec 9, 2026
+                  - generic [aria-hidden] [ref=f5e214] [cursor=pointer]: 
+              - gridcell "General Trader *" [ref=f5e215]:
+                - textbox "General" [ref=f5e219]
+              - gridcell "General Product Type *" [ref=f5e220]:
+                - generic [ref=f5e223]:
+                  - combobox "General" [ref=f5e224]
+                  - button [ref=f5e226] [cursor=pointer]: 
+              - gridcell "General Transaction Type *" [ref=f5e227]:
+                - generic [ref=f5e230]:
+                  - combobox "General" [ref=f5e231]: Description_100 (Transac100)
+                  - text: 
+              - gridcell [ref=f5e121] [cursor=pointer]
+            - row [ref=f5e232]:
+              - gridcell "General Trade Date *" [ref=f5e233]: 
+              - gridcell "General Trader *" [ref=f5e234]
+              - gridcell "General Product Type *" [ref=f5e235]: 
+              - gridcell "General Transaction Type *" [ref=f5e236]: 
+              - gridcell [ref=f5e127] [cursor=pointer]
+            - row [ref=f5e237]:
+              - gridcell "General Trade Date *" [ref=f5e238]: 
+              - gridcell "General Trader *" [ref=f5e239]
+              - gridcell "General Product Type *" [ref=f5e240]: 
+              - gridcell "General Transaction Type *" [ref=f5e241]: 
+              - gridcell [ref=f5e133] [cursor=pointer]
+            - row [ref=f5e242]:
+              - gridcell "General Trade Date *" [ref=f5e243]: 
+              - gridcell "General Trader *" [ref=f5e244]
+              - gridcell "General Product Type *" [ref=f5e245]: 
+              - gridcell "General Transaction Type *" [ref=f5e246]: 
+              - gridcell [ref=f5e139] [cursor=pointer]
+            - row [ref=f5e247]:
+              - gridcell "General Trade Date *" [ref=f5e248]: 
+              - gridcell "General Trader *" [ref=f5e249]
+              - gridcell "General Product Type *" [ref=f5e250]: 
+              - gridcell "General Transaction Type *" [ref=f5e251]: 
+              - gridcell [ref=f5e145] [cursor=pointer]
+            - row [ref=f5e252]:
+              - gridcell "General Trade Date *" [ref=f5e253]: 
+              - gridcell "General Trader *" [ref=f5e254]
+              - gridcell "General Product Type *" [ref=f5e255]: 
+              - gridcell "General Transaction Type *" [ref=f5e256]: 
+              - gridcell [ref=f5e151] [cursor=pointer]
+            - row [ref=f5e257]:
+              - gridcell "General Trade Date *" [ref=f5e258]: 
+              - gridcell "General Trader *" [ref=f5e259]
+              - gridcell "General Product Type *" [ref=f5e260]: 
+              - gridcell "General Transaction Type *" [ref=f5e261]: 
+              - gridcell [ref=f5e157] [cursor=pointer]
+            - row [ref=f5e262]:
+              - gridcell "General Trade Date *" [ref=f5e263]: 
+              - gridcell "General Trader *" [ref=f5e264]
+              - gridcell "General Product Type *" [ref=f5e265]: 
+              - gridcell "General Transaction Type *" [ref=f5e266]: 
+              - gridcell [ref=f5e163] [cursor=pointer]
+            - row [ref=f5e267]:
+              - gridcell "General Trade Date *" [ref=f5e268]: 
+              - gridcell "General Trader *" [ref=f5e269]
+              - gridcell "General Product Type *" [ref=f5e270]: 
+              - gridcell "General Transaction Type *" [ref=f5e271]: 
+              - gridcell [ref=f5e169] [cursor=pointer]
+            - row [ref=f5e272]:
+              - gridcell "General Trade Date *" [ref=f5e273]: 
+              - gridcell "General Trader *" [ref=f5e274]
+              - gridcell "General Product Type *" [ref=f5e275]: 
+              - gridcell "General Transaction Type *" [ref=f5e276]: 
+              - gridcell [ref=f5e175] [cursor=pointer]
+    - button "Submit" [ref=f5e191] [cursor=pointer]:
+      - generic [ref=f5e192]:
+        - generic [aria-hidden] [ref=f5e193]: 
+        - generic [ref=f5e194]: Submit

@@ -1,0 +1,59 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "4.0"
+metadata:
+  name: zcm.createcontracts
+type: application
+framework:
+  name: SAPUI5
+  version: 1.120.23
+  libraries:
+    - name: sap.m
+    - name: sap.ui.core
+    - name: sap.ui.comp
+    - name: sap.ui.table
+    - name: sap.ui.export
+    - name: sap.ui.unified
+    - name: sap.ushell
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: fiori-tools-appreload
+      afterMiddleware: compression
+      configuration:
+        port: 35729
+        path: webapp
+        delay: 300
+    - name: fiori-tools-preview
+      afterMiddleware: fiori-tools-appreload
+      configuration:
+        flp:
+          theme: sap_horizon
+    - name: fiori-tools-proxy
+      afterMiddleware: compression
+      configuration:
+        ignoreCertErrors: false # If set to true, certificate errors will be ignored. E.g. self-signed certificates will be accepted
+        backend:
+          # Logged-on user for the Trader column. The backend serves this path only over HTTPS.
+          # Must stay above /sap: the first matching path wins.
+          - path: /sap/bc/ui2/start_up
+            url: https://gens.sapvista.com:44300
+            client: '200'
+          - path: /sap
+            url: http://gens.sapvista.com:50000
+            client: '200'
+    - name: sap-fe-mockserver
+      beforeMiddleware: csp
+      configuration:
+        mountPath: /
+        services:
+          - urlPath: /sap/opu/odata/glq/SB_CONT_WEB
+            metadataPath: ./webapp/localService/mainService/metadata.xml
+            mockdataPath: ./webapp/localService/mainService/data
+            generateMockData: true
+        annotations: []
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**

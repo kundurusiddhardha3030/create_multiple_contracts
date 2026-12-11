@@ -104,7 +104,7 @@
                             </table:template>
                         </table:Column>
 
-                        <!-- Product Type -->
+                        <!-- Product Type column -->
                         <table:Column id="colProductType" minWidth="256">
                             <table:customData>
                                 <core:CustomData key="p13nData" value='\{"columnKey": "ProductType", "leadingProperty": "ProductType", "columnIndex": 2}'/>

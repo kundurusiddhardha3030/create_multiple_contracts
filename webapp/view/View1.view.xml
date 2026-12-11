@@ -119,7 +119,7 @@
                             </table:template>
                         </table:Column>
 
-                        <!-- Transaction Type -->
+                        <!-- Transaction Type column -->
                         <table:Column id="colTransactionType" minWidth="256">
                             <table:customData>
                                 <core:CustomData key="p13nData" value='\{"columnKey": "TransactionType", "leadingProperty": "TransactionType", "columnIndex": 3}'/>
